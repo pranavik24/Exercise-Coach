@@ -4,6 +4,8 @@ ReForm is a personal movement-awareness coach. It learns a fresh baseline from c
 
 If you want to see the live website: [Exercise Coach](https://exercise-coach-nine.vercel.app/)
 
+![Exercise Coach Image](public/assets/reform-session-camera.png)
+
 ## Run locally
 
 ```bash
