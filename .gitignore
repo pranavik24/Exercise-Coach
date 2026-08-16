@@ -1,0 +1,13 @@
+node_modules
+.next
+.next-dev
+out
+coverage
+playwright-report
+test-results
+*.tsbuildinfo
+.impeccable/
+.env*
+!.env.example
+*.log
+.DS_Store

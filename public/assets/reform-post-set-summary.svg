@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">ReForm post-set summary</title>
+  <desc id="desc">A ReForm set reflection showing Form Score changes and grounded coaching notes.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#1b2b26" flood-opacity=".08"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="#eef5f1"/>
+
+  <!-- ReForm top bar -->
+  <text x="80" y="76" font-family="Avenir Next, SF Pro Display, Arial, sans-serif" font-size="26" font-weight="750" letter-spacing="-1.6" fill="#1d302a">Re<tspan fill="#3b8e80">Form</tspan></text>
+  <rect x="1240" y="39" width="234" height="38" rx="19" fill="#e5f2ee" stroke="#d9e4de"/>
+  <text x="1263" y="63" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="13" fill="#3b8e80">Personal movement summary</text>
+  <circle cx="1520" cy="58" r="20" fill="#fbfcfa" stroke="#d9e4de"/>
+  <path d="M1526 51l-7 7 7 7M1519 58h12" fill="none" stroke="#1d302a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Report hero -->
+  <line x1="80" y1="254" x2="1520" y2="254" stroke="#d9e4de"/>
+  <text x="80" y="126" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="1.2" fill="#3b8e80">SET COMPLETE / SQUAT</text>
+  <text x="80" y="188" font-family="Avenir Next, SF Pro Display, Arial, sans-serif" font-size="68" font-weight="750" letter-spacing="-3.4" fill="#1d302a">Set reflection</text>
+  <text x="80" y="225" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="16" fill="#57716a">See how this set changed from your fresh baseline.</text>
+  <rect x="1290" y="108" width="230" height="116" rx="20" fill="#1d302a" filter="url(#shadow)"/>
+  <text x="1312" y="134" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="1" fill="#b8cbc2">LOWEST BUFFER SCORE</text>
+  <text x="1312" y="187" font-family="Avenir Next, SF Pro Display, Arial, sans-serif" font-size="56" font-weight="750" letter-spacing="-2.8" fill="#d8ff6e">78</text>
+  <text x="1312" y="210" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="12" fill="#b8cbc2">Compared with your fresh start</text>
+
+  <!-- Report cards -->
+  <rect x="80" y="286" width="800" height="430" rx="22" fill="#fbfcfa" stroke="#d9e4de" filter="url(#shadow)"/>
+  <text x="110" y="332" font-family="Avenir Next, SF Pro Display, Arial, sans-serif" font-size="34" font-weight="750" letter-spacing="-1.5" fill="#1d302a">Form Score</text>
+  <text x="110" y="357" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="13" fill="#57716a">Change across this set</text>
+  <text x="790" y="337" text-anchor="end" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="12" font-weight="800" fill="#3b8e80">6 valid reps</text>
+  <g stroke="#d9e4de" stroke-width="1">
+    <line x1="135" y1="405" x2="830" y2="405"/><line x1="135" y1="470" x2="830" y2="470"/><line x1="135" y1="535" x2="830" y2="535"/><line x1="135" y1="600" x2="830" y2="600"/>
+  </g>
+  <g fill="#57716a" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="11"><text x="110" y="409">100</text><text x="110" y="539">50</text><text x="110" y="604">0</text></g>
+  <polyline points="135,410 274,420 413,430 552,455 691,490 830,497" fill="none" stroke="#3b8e80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#3b8e80" stroke="#fbfcfa" stroke-width="4"><circle cx="135" cy="410" r="6"/><circle cx="274" cy="420" r="6"/><circle cx="413" cy="430" r="6"/><circle cx="552" cy="455" r="6"/><circle cx="691" cy="490" r="6"/><circle cx="830" cy="497" r="6"/></g>
+  <text x="135" y="633" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="11" fill="#57716a">Start</text>
+  <text x="830" y="633" text-anchor="end" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="11" fill="#57716a">Rep 6</text>
+  <text x="135" y="669" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="11" fill="#57716a">Hover or focus a point to inspect that rep.</text>
+  <g font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="11" fill="#57716a"><circle cx="116" cy="699" r="5" fill="#3b8e80"/><text x="128" y="703">Fully Loaded</text><circle cx="230" cy="699" r="5" fill="#d59a4c"/><text x="242" y="703">Working</text><circle cx="322" cy="699" r="5" fill="#d6736b"/><text x="334" y="703">Drift</text></g>
+
+  <rect x="900" y="286" width="620" height="430" rx="22" fill="#1d302a" stroke="#1d302a" filter="url(#shadow)"/>
+  <text x="930" y="332" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="1.2" fill="#d8ff6e">SET NOTES</text>
+  <text x="930" y="385" font-family="Avenir Next, SF Pro Display, Arial, sans-serif" font-size="38" font-weight="750" letter-spacing="-1.8" fill="#eef5f1">Starting range is</text>
+  <text x="930" y="423" font-family="Avenir Next, SF Pro Display, Arial, sans-serif" font-size="38" font-weight="750" letter-spacing="-1.8" fill="#eef5f1">the clearest change.</text>
+  <text x="930" y="463" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="16" fill="#c9d8d1">You gave ReForm 6 valid reps to compare</text>
+  <text x="930" y="486" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="16" fill="#c9d8d1">against your fresh baseline.</text>
+  <line x1="930" y1="516" x2="1490" y2="516" stroke="#3d5b50"/>
+  <text x="930" y="545" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="11" fill="#b8cbc2">PRIMARY CHANGE</text>
+  <text x="930" y="571" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="14" fill="#c9d8d1">Starting depth began changing around rep 5.</text>
+  <rect x="930" y="596" width="560" height="67" rx="15" fill="#3b8e80"/>
+  <text x="950" y="622" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="11" fill="#b8cbc2">NEXT-SET FOCUS</text>
+  <text x="950" y="648" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="15" font-weight="750" fill="#eef5f1">Notice your depth and return to your starting movement.</text>
+  <text x="930" y="690" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="13" font-weight="800" fill="#d8ff6e">Hear the summary <tspan font-size="20">→</tspan></text>
+
+  <line x1="80" y1="778" x2="1520" y2="778" stroke="#d9e4de"/>
+  <text x="80" y="818" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="13" fill="#57716a"><tspan font-weight="800" fill="#1d302a">2</tspan> live cues delivered. 1 partial rep not counted. Your report is based on movement metrics, not video.</text>
+  <rect x="1280" y="790" width="240" height="48" rx="24" fill="#d8ff6e"/>
+  <text x="1326" y="820" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="14" font-weight="800" fill="#1d302a">Start another set</text>
+</svg>
