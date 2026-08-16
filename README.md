@@ -2,6 +2,8 @@
 
 ReForm is a personal movement-awareness coach. It learns a fresh baseline from comfortable reps, tracks meaningful movement change during a set, and gives one useful focus for the next set.
 
+If you want to see the live website: [Exercise Coach](https://exercise-coach-nine.vercel.app/)
+
 ## Run locally
 
 ```bash
@@ -10,7 +12,6 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Camera access is requested only in the browser. Pose landmarks are calculated locally; video is not recorded or uploaded.
 
 ## Environment variables
 
@@ -26,7 +27,3 @@ npm run typecheck
 npm test -- --run
 npm run build
 ```
-
-## Deploy preparation
-
-This is a Next.js app and can be imported into Vercel with the default Next.js build settings. Before the first deployment, add `GEMINI_API_KEY` to the Vercel project environment variables for the environments you intend to use.
