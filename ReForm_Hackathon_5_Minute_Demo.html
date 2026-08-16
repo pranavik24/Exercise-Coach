@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReForm — 5-minute hackathon demo</title>
+  <style>
+    /* ReForm presentation theme: paper, ink, signal green, warm orange. */
+    :root {
+      --paper: #f4f2e9;
+      --paper-2: #fbfaf5;
+      --ink: #12201c;
+      --muted: #65716b;
+      --line: #d7ddd3;
+      --green: #2a8173;
+      --green-dark: #184f47;
+      --lime: #d7f56f;
+      --orange: #ffb66d;
+      --coral: #ed766d;
+      --blue: #9bdbe1;
+      --shadow: 0 1.4rem 3.5rem rgba(21, 42, 35, .12);
+      --title-size: clamp(2.3rem, 6vw, 6.8rem);
+      --h2-size: clamp(1.9rem, 4.4vw, 4.8rem);
+      --h3-size: clamp(1.05rem, 2vw, 1.8rem);
+      --body-size: clamp(.9rem, 1.35vw, 1.22rem);
+      --small-size: clamp(.65rem, .9vw, .84rem);
+      --slide-padding: clamp(1.2rem, 5vw, 5.4rem);
+      --content-gap: clamp(.7rem, 2vw, 1.8rem);
+      --element-gap: clamp(.35rem, 1vw, .9rem);
+    }
+
+    /* Viewport fitting: every slide is exactly one viewport with no scrolling. */
+    html, body { height: 100%; overflow-x: hidden; }
+    html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Avenir Next", "DM Sans", "Helvetica Neue", Arial, sans-serif;
+      font-size: var(--body-size);
+    }
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      isolation: isolate;
+    }
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-height: 100%;
+      overflow: hidden;
+      padding: var(--slide-padding);
+      box-sizing: border-box;
+    }
+    .slide-content > * { position: relative; z-index: 1; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { letter-spacing: -.065em; line-height: .94; }
+    h3 { letter-spacing: -.03em; }
+    p { line-height: 1.42; }
+    .eyebrow, .micro, .label, .time {
+      font-size: var(--small-size);
+      line-height: 1.2;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .eyebrow { color: var(--green); margin-bottom: var(--element-gap); }
+    .micro, .label { color: var(--muted); }
+    .time {
+      color: var(--green-dark);
+      background: var(--lime);
+      border-radius: 99px;
+      padding: .38rem .65rem;
+      display: inline-flex;
+      width: fit-content;
+    }
+    .sub { max-width: 39rem; color: var(--muted); }
+    .accent { color: var(--green); }
+    .lime { color: var(--lime); }
+    .orange { color: var(--orange); }
+    .coral { color: var(--coral); }
+    .rule { width: 100%; height: 1px; background: var(--line); }
+    .topline {
+      position: absolute;
+      top: clamp(1rem, 2.6vw, 2rem);
+      left: var(--slide-padding);
+      right: var(--slide-padding);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+      font-size: var(--small-size);
+      color: var(--muted);
+    }
+    .brand-mark { display: inline-flex; gap: .55rem; align-items: center; color: var(--ink); font-weight: 800; letter-spacing: -.04em; }
+    .brand-dot { width: .72rem; height: .72rem; background: var(--green); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: inline-block; }
+    .page { font-variant-numeric: tabular-nums; }
+    .orb { position: absolute; z-index: 0; border-radius: 50%; filter: blur(1px); opacity: .95; }
+    .orb-a { width: 31vw; height: 31vw; right: -8vw; top: -8vw; background: var(--lime); }
+    .orb-b { width: 26vw; height: 26vw; left: -10vw; bottom: -14vw; background: var(--blue); opacity: .62; }
+    .orb-c { width: 20vw; height: 20vw; right: 16vw; bottom: -13vw; background: var(--orange); opacity: .4; }
+    .grid-bg {
+      position: absolute; inset: 0; z-index: 0; opacity: .34;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 3rem 3rem;
+      mask-image: linear-gradient(120deg, transparent 6%, black 55%, transparent 100%);
+    }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(18rem, .94fr); align-items: center; gap: clamp(1rem, 5vw, 6rem); }
+    .hero h1 { font-size: var(--title-size); max-width: 10ch; }
+    .hero .sub { margin-top: clamp(1rem, 2vw, 1.6rem); font-size: clamp(1rem, 1.7vw, 1.45rem); }
+    .hero-art { min-height: 53vh; display: grid; place-items: center; }
+    .body-ring { width: min(33vw, 26rem); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(24,79,71,.28); position: relative; display: grid; place-items: center; }
+    .body-ring::before, .body-ring::after { content: ""; position: absolute; inset: 11%; border-radius: 50%; border: 1px dashed rgba(24,79,71,.32); }
+    .body-ring::after { inset: 22%; border: 1px solid rgba(24,79,71,.26); }
+    .figure { width: 36%; height: 54%; position: relative; }
+    .figure .head { width: 22%; aspect-ratio: 1; background: var(--green-dark); border-radius: 50%; position: absolute; left: 39%; top: 0; }
+    .figure .torso { position: absolute; width: 18%; height: 43%; left: 41%; top: 18%; border-radius: 50% 50% 35% 35%; background: var(--green); }
+    .figure .limb { position: absolute; width: 8%; height: 46%; border-radius: 99px; background: var(--green-dark); transform-origin: top center; }
+    .figure .arm-l { left: 36%; top: 21%; transform: rotate(34deg); }
+    .figure .arm-r { left: 56%; top: 21%; transform: rotate(-34deg); }
+    .figure .leg-l { left: 39%; top: 56%; height: 52%; transform: rotate(12deg); }
+    .figure .leg-r { left: 53%; top: 56%; height: 52%; transform: rotate(-12deg); }
+    .signal-pill { position: absolute; background: var(--paper-2); border: 1px solid var(--line); box-shadow: var(--shadow); padding: .7rem .9rem; border-radius: 1rem; display: grid; gap: .25rem; }
+    .signal-pill strong { font-size: clamp(1.3rem, 2.8vw, 2.5rem); letter-spacing: -.07em; }
+    .signal-pill.one { left: 0; top: 18%; transform: rotate(-5deg); }
+    .signal-pill.two { right: 0; bottom: 18%; transform: rotate(5deg); }
+    .signal-pill.two strong { color: var(--green); }
+    .statement { font-size: var(--h2-size); max-width: 11ch; }
+    .statement-wide { max-width: 19ch; }
+    .two-col { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1rem, 5vw, 6rem); align-items: center; }
+    .two-col.reverse { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+    .card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 1.2rem; box-shadow: 0 .8rem 2.5rem rgba(21,42,35,.07); }
+    .dark-card { background: var(--ink); color: var(--paper-2); border-color: var(--ink); }
+    .card-pad { padding: clamp(1rem, 2.5vw, 2.2rem); }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); overflow: hidden; }
+    .compare > div { background: var(--paper-2); min-height: 30vh; padding: clamp(1rem, 2vw, 2rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .compare .wrong { background: #f5e6dc; }
+    .compare strong { font-size: clamp(1.2rem, 2.4vw, 2.1rem); letter-spacing: -.06em; }
+    .tiny-figure { height: 13vh; position: relative; }
+    .tiny-figure::before { content: ""; position: absolute; left: 15%; bottom: 12%; width: 70%; height: 1px; background: var(--muted); transform: rotate(-9deg); }
+    .tiny-figure .dot { position: absolute; width: 1rem; height: 1rem; border-radius: 50%; background: var(--green); left: 26%; top: 20%; }
+    .tiny-figure .line-a, .tiny-figure .line-b { position: absolute; width: 35%; height: .45rem; border-radius: 1rem; background: var(--green-dark); left: 31%; top: 38%; transform: rotate(74deg); transform-origin: left; }
+    .tiny-figure .line-b { left: 54%; top: 82%; width: 41%; transform: rotate(-42deg); background: var(--green); }
+    .tiny-figure.ideal { filter: saturate(.35); }
+    .tiny-figure.ideal::before { transform: rotate(15deg); }
+    .tiny-figure.ideal .line-a { transform: rotate(100deg); }
+    .tiny-figure.ideal .line-b { transform: rotate(-65deg); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; }
+    .step { min-height: 17vh; padding: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper-2); display: flex; flex-direction: column; justify-content: space-between; gap: .8rem; }
+    .step .num { font-size: clamp(1.5rem, 3vw, 3rem); color: var(--green); letter-spacing: -.08em; }
+    .step h3 { font-size: var(--h3-size); }
+    .step p { color: var(--muted); font-size: var(--small-size); }
+    .demo-window { overflow: hidden; background: var(--paper-2); border-radius: 1.2rem; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .window-bar { height: 2rem; background: #e7ebe3; display: flex; align-items: center; gap: .35rem; padding: 0 .8rem; }
+    .window-bar i { width: .48rem; height: .48rem; border-radius: 50%; background: #a6b5ab; }
+    .window-bar span { margin-left: .4rem; color: var(--muted); font-size: .7rem; }
+    .window-body { display: grid; grid-template-columns: 1.15fr .85fr; min-height: 36vh; }
+    .camera { position: relative; background: linear-gradient(145deg, #6a897e, #bbd4c0 52%, #e8d7bb); overflow: hidden; }
+    .camera::before { content: "LIVE CAMERA • LOCAL"; position: absolute; top: 1rem; left: 1rem; z-index: 2; color: #fff; font-size: .62rem; letter-spacing: .12em; }
+    .camera .floor { position: absolute; bottom: -24%; left: -15%; width: 130%; height: 56%; background: rgba(255,252,239,.54); transform: rotate(-7deg); }
+    .camera .mini-person { position: absolute; left: 47%; top: 16%; width: 22%; height: 65%; }
+    .mini-person span { position: absolute; display: block; border-radius: 99px; background: var(--green-dark); }
+    .mini-person .h { width: 20%; aspect-ratio: 1; background: var(--ink); border-radius: 50%; left: 40%; top: 0; }
+    .mini-person .t { width: 18%; height: 40%; left: 41%; top: 16%; background: var(--green); }
+    .mini-person .a1 { width: 8%; height: 42%; left: 32%; top: 19%; transform: rotate(38deg); }
+    .mini-person .a2 { width: 8%; height: 42%; left: 60%; top: 19%; transform: rotate(-38deg); }
+    .mini-person .l1 { width: 8%; height: 48%; left: 39%; top: 53%; transform: rotate(18deg); }
+    .mini-person .l2 { width: 8%; height: 48%; left: 53%; top: 53%; transform: rotate(-18deg); }
+    .camera .pose-dot { position: absolute; width: .46rem; height: .46rem; border-radius: 50%; background: var(--lime); box-shadow: 0 0 .6rem var(--lime); }
+    .pose-dot.d1 { left: 50%; top: 16%; }.pose-dot.d2 { left: 43%; top: 40%; }.pose-dot.d3 { left: 57%; top: 40%; }.pose-dot.d4 { left: 41%; top: 78%; }.pose-dot.d5 { left: 59%; top: 78%; }
+    .stats-panel { padding: 1rem; display: flex; flex-direction: column; gap: .9rem; }
+    .stats-panel .score { display: flex; justify-content: space-between; align-items: end; }
+    .stats-panel .score strong { font-size: clamp(2.4rem, 5vw, 4.4rem); letter-spacing: -.1em; line-height: .8; }
+    .stat-row { border-top: 1px solid var(--line); padding-top: .65rem; display: flex; justify-content: space-between; gap: 1rem; }
+    .stat-row strong { font-size: 1.15rem; }
+    .meter { height: .6rem; background: #e6ebe3; border-radius: 99px; overflow: hidden; }
+    .meter b { display: block; height: 100%; width: 74%; background: var(--green); border-radius: inherit; }
+    .cue { background: var(--lime); color: var(--green-dark); padding: .65rem .8rem; border-radius: .75rem; font-weight: 700; font-size: var(--small-size); }
+    .chart-card { padding: clamp(1rem, 2.2vw, 1.8rem); }
+    .chart-head { display: flex; justify-content: space-between; gap: 1rem; align-items: start; margin-bottom: .7rem; }
+    .chart-head strong { font-size: clamp(1.2rem, 2.4vw, 2rem); letter-spacing: -.06em; }
+    .chart { width: 100%; height: 28vh; min-height: 10rem; overflow: visible; }
+    .chart .axis { stroke: var(--line); stroke-width: 1; }
+    .chart .score-line { fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .chart .baseline-line { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 5; }
+    .chart .point { fill: var(--paper-2); stroke: var(--green); stroke-width: 3; }
+    .chart .point.hot { fill: var(--lime); }
+    .chart-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: var(--small-size); }
+    .tooltip { margin-top: .6rem; border-left: 3px solid var(--green); padding-left: .7rem; color: var(--muted); font-size: var(--small-size); }
+    .tooltip strong { color: var(--ink); }
+    .summary-card { padding: clamp(1rem, 2.2vw, 1.8rem); background: var(--ink); color: var(--paper-2); border-radius: 1.2rem; }
+    .summary-card .ai-tag { display: flex; justify-content: space-between; align-items: center; color: var(--lime); margin-bottom: 1.25rem; }
+    .summary-card blockquote { margin: 0; font-size: clamp(1.25rem, 2.5vw, 2.15rem); letter-spacing: -.055em; line-height: 1.05; }
+    .summary-card .small { margin-top: 1.1rem; color: #b6c5bc; font-size: var(--small-size); }
+    .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; align-items: stretch; }
+    .pipeline .node { min-height: 21vh; display: flex; flex-direction: column; justify-content: space-between; padding: 1rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--paper-2); }
+    .pipeline .node:nth-child(2) { background: #e4f3eb; }.pipeline .node:nth-child(3) { background: #f8eddb; }.pipeline .node:nth-child(4) { background: var(--ink); color: var(--paper-2); border-color: var(--ink); }
+    .pipeline .node .icon { font-size: clamp(1.7rem, 3vw, 2.8rem); color: var(--green); }.pipeline .node:last-child .icon { color: var(--lime); }
+    .pipeline .node p { color: var(--muted); font-size: var(--small-size); }.pipeline .node:last-child p { color: #b6c5bc; }
+    .pipeline .arrow { position: absolute; right: -.58rem; top: 48%; color: var(--green); font-size: 1.4rem; z-index: 2; }
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+    .principle { padding: 1.1rem; border-top: 3px solid var(--green); background: var(--paper-2); border-radius: .8rem; }
+    .principle strong { display: block; font-size: clamp(1.1rem, 2vw, 1.65rem); letter-spacing: -.05em; margin-bottom: .5rem; }.principle p { color: var(--muted); font-size: var(--small-size); }
+    .close h2 { font-size: var(--title-size); max-width: 9ch; }.close .sub { font-size: clamp(1.05rem, 1.7vw, 1.45rem); margin-top: 1.2rem; }
+    .close-mark { width: min(18rem, 40vw); aspect-ratio: 1; border-radius: 50%; background: var(--green); display: grid; place-items: center; color: var(--lime); font-size: 5rem; transform: rotate(-12deg); box-shadow: var(--shadow); }
+    .close-mark span { display: block; transform: rotate(12deg); }
+    .footnote { position: absolute; bottom: clamp(.8rem, 2vw, 1.6rem); left: var(--slide-padding); color: var(--muted); font-size: var(--small-size); z-index: 2; }
+    .notes { display: none; }
+    body.show-notes .notes { display: block; position: fixed; z-index: 20; right: 1rem; bottom: 1rem; width: min(32rem, calc(100vw - 2rem)); max-height: 42vh; overflow: auto; background: rgba(18,32,28,.96); color: var(--paper-2); padding: 1rem 1.2rem; border-radius: .8rem; box-shadow: var(--shadow); font-size: .9rem; }
+    body.show-notes .notes::before { content: "Speaker notes · press N to hide"; color: var(--lime); text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; display: block; margin-bottom: .55rem; }
+    .progress { position: fixed; left: 0; bottom: 0; height: .28rem; width: 100%; background: rgba(18,32,28,.08); z-index: 10; }
+    .progress b { display: block; height: 100%; width: 11.11%; background: var(--green); transition: width .35s ease; }
+    .nav-hint { position: fixed; right: 1.1rem; bottom: .85rem; z-index: 11; color: var(--muted); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+    .reveal { opacity: 0; transform: translateY(1rem); transition: opacity .6s ease, transform .6s ease; }.active .reveal { opacity: 1; transform: none; }.active .reveal:nth-child(2) { transition-delay: .08s; }.active .reveal:nth-child(3) { transition-delay: .16s; }.active .reveal:nth-child(4) { transition-delay: .24s; }
+    @media (max-height: 700px) {
+      :root { --slide-padding: clamp(.8rem, 3vw, 2.5rem); --content-gap: clamp(.4rem, 1.5vw, 1rem); --title-size: clamp(2rem, 5vw, 4.2rem); --h2-size: clamp(1.6rem, 3.4vw, 3rem); }
+      .hero-art { min-height: 45vh; }.window-body { min-height: 31vh; }.compare > div { min-height: 24vh; }.chart { height: 23vh; min-height: 7rem; }
+    }
+    @media (max-height: 600px) {
+      :root { --slide-padding: clamp(.55rem, 2.5vw, 1.4rem); --title-size: clamp(1.7rem, 4.3vw, 3rem); --h2-size: clamp(1.4rem, 3vw, 2.2rem); --body-size: clamp(.75rem, 1.2vw, .95rem); }
+      .nav-hint, .decorative { display: none; }.hero-art { min-height: 35vh; }.body-ring { width: min(28vw, 15rem); }.step { min-height: 13vh; padding: .7rem; }.pipeline .node { min-height: 15vh; padding: .7rem; }.principle { padding: .7rem; }
+    }
+    @media (max-width: 760px) {
+      :root { --title-size: clamp(2.1rem, 12vw, 4rem); }
+      .hero, .two-col, .two-col.reverse { grid-template-columns: 1fr; gap: 1rem; }.hero-art { min-height: 25vh; order: -1; }.body-ring { width: min(38vw, 12rem); }.signal-pill { padding: .45rem .6rem; }.signal-pill strong { font-size: 1.2rem; }.steps, .pipeline, .principles { grid-template-columns: repeat(2, 1fr); }.step { min-height: 11vh; }.window-body { grid-template-columns: 1fr .8fr; min-height: 30vh; }.camera { min-height: 24vh; }.close-mark { position: absolute; opacity: .2; right: -3rem; top: 22%; }.compare > div { min-height: 22vh; padding: .8rem; }
+    }
+    @media (max-width: 460px) {
+      .topline .label { display: none; }.compare { grid-template-columns: 1fr 1fr; }.pipeline .node { min-height: 13vh; }.summary-card blockquote { font-size: 1.15rem; }.window-body { grid-template-columns: 1fr; }.stats-panel { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }.stats-panel .score { grid-column: 1 / -1; }.cue { grid-column: 1 / -1; }.camera { min-height: 20vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .2s !important; }
+      html { scroll-behavior: auto; }.reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- This is intentionally one editable file. Replace the mockups with live app capture where marked. -->
+  <main aria-label="ReForm five-minute hackathon demo deck">
+    <section class="slide active" data-time="0:00–0:25">
+      <div class="orb orb-a decorative"></div><div class="orb orb-b decorative"></div><div class="grid-bg decorative"></div>
+      <div class="topline"><span class="brand-mark"><i class="brand-dot"></i>ReForm</span><span class="label">Hackathon demo · 5 minutes</span><span class="page">01 / 09</span></div>
+      <div class="slide-content hero">
+        <div class="reveal"><div class="eyebrow">Movement awareness, not judgment</div><h1>Notice when your movement <span class="accent">starts to change.</span></h1><p class="sub">A calm, privacy-first movement coach that learns your baseline, catches meaningful drift, and gives you one useful next step.</p><div style="margin-top:1.3rem"><span class="time">0:00–0:25 · open</span></div></div>
+        <div class="hero-art reveal" aria-hidden="true"><div class="body-ring"><div class="figure"><span class="head"></span><span class="torso"></span><span class="limb arm-l"></span><span class="limb arm-r"></span><span class="limb leg-l"></span><span class="limb leg-r"></span></div><div class="signal-pill one"><span class="micro">personal baseline</span><strong>yours</strong></div><div class="signal-pill two"><span class="micro">useful cue</span><strong>now</strong></div></div></div>
+      </div>
+      <p class="footnote">Demo line: “Most fitness apps ask whether your form matches an ideal. ReForm asks a more useful question: how is your movement changing from your own starting point?”</p>
+      <aside class="notes">Start with the person, not the technology. Make eye contact with the camera. Hold for one beat after “starts to change.”</aside>
+    </section>
+
+    <section class="slide" data-time="0:25–0:55">
+      <div class="topline"><span class="brand-mark"><i class="brand-dot"></i>ReForm</span><span class="label">The problem</span><span class="page">02 / 09</span></div>
+      <div class="slide-content">
+        <div class="eyebrow reveal">The problem</div><h2 class="statement statement-wide reveal">A set can change before you notice.</h2>
+        <div class="compare card reveal" style="margin-top:clamp(1rem,3vw,2.5rem)">
+          <div class="wrong"><span class="micro">the usual question</span><strong>“Am I doing it perfectly?”</strong><div class="tiny-figure ideal" aria-hidden="true"><span class="dot"></span><span class="line-a"></span><span class="line-b"></span></div><p>Universal standards can feel judgmental, noisy, or impossible to interpret mid-set.</p></div>
+          <div><span class="micro">the ReForm question</span><strong>“What changed for me?”</strong><div class="tiny-figure" aria-hidden="true"><span class="dot"></span><span class="line-a"></span><span class="line-b"></span></div><p>Compare against a fresh personal baseline, then surface one adjustment you can actually use.</p></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem" class="reveal"><p class="sub">For people training alone at home, feedback has to fit into the movement—not compete with it.</p><span class="time">0:25–0:55</span></div>
+      </div>
+      <aside class="notes">Frame this as a wellness problem, not a computer-vision problem. Say “independent exercisers” rather than “bad form.”</aside>
+    </section>
+
+    <section class="slide" data-time="0:55–1:20">
+      <div class="orb orb-c decorative"></div><div class="topline"><span class="brand-mark"><i class="brand-dot"></i>ReForm</span><span class="label">The insight</span><span class="page">03 / 09</span></div>
+      <div class="slide-content">
+        <div class="eyebrow reveal">The insight</div><h2 class="statement reveal">Your baseline is the reference.</h2><p class="sub reveal" style="margin-top:1rem">Three comfortable reps establish how this body is moving today. ReForm watches the pattern over time—not a single noisy frame.</p>
+        <div class="steps reveal" style="margin-top:clamp(1.2rem,4vw,3rem)">
+          <div class="step"><span class="num">01</span><h3>Calibrate</h3><p>Learn a fresh, personal range.</p></div>
+          <div class="step"><span class="num">02</span><h3>Move</h3><p>Count complete reps locally.</p></div>
+          <div class="step"><span class="num">03</span><h3>Notice</h3><p>Detect sustained movement drift.</p></div>
+          <div class="step"><span class="num">04</span><h3>Adjust</h3><p>Leave with one clear focus.</p></div>
+        </div>
+        <div class="dark-card card-pad reveal" style="margin-top:clamp(1rem,3vw,2.3rem);display:flex;justify-content:space-between;gap:1.5rem;align-items:center"><p style="max-width:38rem">“No perfect-body standard. Your movement stays yours.”</p><span class="time">0:55–1:20</span></div>
+      </div>
+      <aside class="notes">This is the product thesis. Slow down. It is the sentence judges should remember when they score wellness impact and inclusivity.</aside>
+    </section>
+
+    <section class="slide" data-time="1:20–2:25">
+      <div class="topline"><span class="brand-mark"><i class="brand-dot"></i>ReForm</span><span class="label">Live demo</span><span class="page">04 / 09</span></div>
+      <div class="slide-content two-col">
+        <div class="reveal"><div class="eyebrow">Live demo · show the actual app now</div><h2 class="statement">Watch the loop close.</h2><p class="sub" style="margin-top:1rem">Camera on. Three calibration reps. Then a normal set—no wrist wearable, no special hardware, no video upload.</p><div style="margin-top:1.3rem"><span class="time">1:20–2:25 · live product</span></div></div>
+        <div class="demo-window reveal" aria-label="Editable mockup of the ReForm live session screen">
+          <div class="window-bar"><i></i><i></i><i></i><span>reform.local/session?exercise=squat</span></div>
+          <div class="window-body"><div class="camera"><div class="floor"></div><div class="mini-person"><span class="h"></span><span class="t"></span><span class="a1"></span><span class="a2"></span><span class="l1"></span><span class="l2"></span></div><i class="pose-dot d1"></i><i class="pose-dot d2"></i><i class="pose-dot d3"></i><i class="pose-dot d4"></i><i class="pose-dot d5"></i></div><div class="stats-panel"><div class="score"><span class="micro">Buffer Score</span><strong>82</strong></div><div class="meter"><b></b></div><div class="stat-row"><span class="micro">Valid reps</span><strong>06</strong></div><div class="stat-row"><span class="micro">Set phase</span><strong>Active</strong></div><div class="cue">Maintain your starting range.</div></div></div>
+        </div>
+      </div>
+      <p class="footnote">[Replace this mockup with a screen recording or the live app window. Keep this slide visible behind the live browser if the judges need context.]</p>
+      <aside class="notes">Switch from slides to the live app. Choose a reliable exercise and stage the camera framing before recording. Narrate only three things: calibration, rep count, one cue.</aside>
+    </section>
+
+    <section class="slide" data-time="2:25–2:55">
+      <div class="orb orb-b decorative"></div><div class="topline"><span class="brand-mark"><i class="brand-dot"></i>ReForm</span><span class="label">The signal</span><span class="page">05 / 09</span></div>
+      <div class="slide-content two-col reverse">
+        <div class="chart-card card reveal"><div class="chart-head"><div><span class="micro">Buffer Score · per valid rep</span><strong>Meaningful drift is a pattern.</strong></div><span class="time">2:25–2:55</span></div>
+          <svg class="chart" viewBox="0 0 600 260" role="img" aria-label="Illustrative line graph showing Buffer Score by rep"><line class="axis" x1="38" y1="20" x2="38" y2="222"></line><line class="axis" x1="38" y1="222" x2="580" y2="222"></line><path class="baseline-line" d="M38 80 C160 80 390 80 580 80"></path><path class="score-line" d="M48 68 C116 66 126 74 164 79 S240 88 270 104 S333 115 370 142 S430 154 470 171 S532 177 566 196"></path><circle class="point" cx="48" cy="68" r="6"></circle><circle class="point" cx="116" cy="70" r="6"></circle><circle class="point" cx="184" cy="82" r="6"></circle><circle class="point" cx="252" cy="99" r="6"></circle><circle class="point hot" cx="320" cy="118" r="7"></circle><circle class="point" cx="388" cy="146" r="6"></circle><circle class="point" cx="456" cy="164" r="6"></circle><circle class="point" cx="524" cy="181" r="6"></circle><circle class="point" cx="566" cy="196" r="6"></circle></svg><div class="chart-labels"><span>rep 1</span><span>personal baseline</span><span>rep 9</span></div><p class="tooltip"><strong>Hover story:</strong> rep 5 · Buffer Score 78 · range is beginning to narrow</p>
+        </div>
+        <div class="reveal"><div class="eyebrow">Why this matters</div><h2 class="statement">The important moment is a change, not a score.</h2><p class="sub" style="margin-top:1rem">A single frame can be noisy. A sustained pattern can be useful. ReForm waits for the pattern, then speaks once.</p></div>
+      </div>
+      <aside class="notes">Return to the app and finish the set. Use the live cue as the payoff. Do not call the score a medical metric; call it an interpretable movement signal.</aside>
+    </section>
+
+    <section class="slide" data-time="2:55–3:40">
+      <div class="topline"><span class="brand-mark"><i class="brand-dot"></i>ReForm</span><span class="label">Post-set reflection</span><span class="page">06 / 09</span></div>
+      <div class="slide-content two-col">
+        <div class="reveal"><div class="eyebrow">Post-set reflection · finish the set yourself</div><h2 class="statement statement-wide">Turn a set into a next step.</h2><p class="sub" style="margin-top:1rem">The summary shows the shape of the set, then translates verified movement metrics into a calm coaching note.</p><div style="margin-top:1.3rem"><span class="time">2:55–3:40 · reflection</span></div></div>
+        <div class="summary-card reveal"><div class="ai-tag"><span class="micro" style="color:var(--lime)">Gemini coach · grounded summary</span><span aria-hidden="true">✦</span></div><blockquote>“Your first reps established a consistent range. Near the end, depth narrowed slightly. For the next set, keep the same pace and aim for the range you found at the start.”</blockquote><p class="small">Built from valid reps, Buffer Score trend, rep completeness, and observed cues—not raw video.</p></div>
+      </div>
+      <p class="footnote">[If Gemini is unavailable in the recording environment, show the deterministic fallback and say “the same grounded report works without a model connection.”]</p>
+      <aside class="notes">Click “Finish set” in the real app—there is no recovery check now. Let the user end when they are done. Hover a graph point if the app is showing the interactive report.</aside>
+    </section>
+
+    <section class="slide" data-time="3:40–4:15">
+      <div class="orb orb-a decorative" style="opacity:.5"></div><div class="topline"><span class="brand-mark"><i class="brand-dot"></i>ReForm</span><span class="label">Technical craft</span><span class="page">07 / 09</span></div>
+      <div class="slide-content">
+        <div class="eyebrow reveal">Technical craft · the proof under the experience</div><h2 class="statement statement-wide reveal">Local sensing. Temporal reasoning. Grounded AI.</h2><p class="sub reveal" style="margin-top:1rem">The demo feels simple because the complexity is placed behind a focused interaction.</p>
+        <div class="pipeline reveal" style="margin-top:clamp(1.2rem,4vw,3rem)">
+          <div class="node" style="position:relative"><span class="icon">◌</span><div><h3>Camera</h3><p>MediaPipe Pose runs in the browser. Raw video stays local.</p></div><span class="arrow">→</span></div>
+          <div class="node" style="position:relative"><span class="icon">⌁</span><div><h3>Movement engine</h3><p>Rep segmentation and personal-baseline metrics filter noise.</p></div><span class="arrow">→</span></div>
+          <div class="node" style="position:relative"><span class="icon">↘</span><div><h3>Live cue</h3><p>Deterministic, rate-limited feedback arrives in the set.</p></div><span class="arrow">→</span></div>
+          <div class="node"><span class="icon">✦</span><div><h3>Gemini reflection</h3><p>Only validated metrics are sent after the set for a useful summary.</p></div></div>
+        </div>
+        <div class="dark-card card-pad reveal" style="margin-top:1rem;display:flex;justify-content:space-between;gap:1rem;align-items:center"><p>“AI is used where interpretation helps; the live loop stays predictable.”</p><span class="time">3:40–4:15</span></div>
+      </div>
+      <aside class="notes">This is your technical-craft score moment. Mention browser-first MediaPipe, the reducer/state machine, temporal drift, validated structured metrics, Gemini fallback, and no raw video upload.</aside>
+    </section>
+
+    <section class="slide" data-time="4:15–4:45">
+      <div class="topline"><span class="brand-mark"><i class="brand-dot"></i>ReForm</span><span class="label">Community & accessibility</span><span class="page">08 / 09</span></div>
+      <div class="slide-content two-col">
+        <div class="reveal"><div class="eyebrow">Community & accessibility</div><h2 class="statement statement-wide">Wellness should feel like information, not judgment.</h2><p class="sub" style="margin-top:1rem">The experience is body-neutral, calmer than a leaderboard, and designed for people exercising independently.</p></div>
+        <div class="principles reveal"><div class="principle"><strong>Personal, not prescriptive</strong><p>Your baseline is the reference. There is no universal “perfect body.”</p></div><div class="principle"><strong>Low friction</strong><p>Use a laptop camera and end the set when you are done—no extra check-in flow.</p></div><div class="principle"><strong>Accessible by default</strong><p>Visual status, readable contrast, keyboard support, and audio cues work together.</p></div><div class="principle"><strong>Private by design</strong><p>No recording, no cloud history, and no camera frames sent to Gemini.</p></div></div>
+      </div>
+      <aside class="notes">Tie this directly to wellness impact. The app does not diagnose injury or prescribe medical treatment. It helps a person notice their own movement and choose a small adjustment.</aside>
+    </section>
+
+    <section class="slide" data-time="4:45–5:00">
+      <div class="orb orb-a decorative"></div><div class="orb orb-b decorative"></div><div class="topline"><span class="brand-mark"><i class="brand-dot"></i>ReForm</span><span class="label">Close</span><span class="page">09 / 09</span></div>
+      <div class="slide-content hero close">
+        <div class="reveal"><div class="eyebrow">The takeaway</div><h2>Notice. Adjust. <span class="accent">Keep going.</span></h2><p class="sub">ReForm makes exercise feedback feel like a quiet conversation with your own movement.</p><div style="margin-top:1.4rem"><span class="time">4:15–5:00 · close + questions</span></div></div>
+        <div class="hero-art reveal"><div class="close-mark" aria-hidden="true"><span>↗</span></div></div>
+      </div>
+      <p class="footnote">Final line: “If using ReForm daily or weekly helps someone notice one change earlier and leave with one useful next step, that is wellness technology doing its job.”</p>
+      <aside class="notes">End on impact, not implementation. Pause, smile, and invite questions. If asked about the roadmap: personalized history, more exercises, and better calibration are natural next steps.</aside>
+    </section>
+  </main>
+
+  <div class="progress" aria-hidden="true"><b></b></div>
+  <div class="nav-hint" aria-hidden="true">← → navigate · N notes</div>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const progress = document.querySelector('.progress b');
+      let current = 0;
+      let wheelLock = false;
+
+      function show(index, behavior = 'smooth') {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides[current].scrollIntoView({ behavior, block: 'start' });
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+        progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+        history.replaceState(null, '', `#${current + 1}`);
+      }
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const index = slides.indexOf(entry.target);
+            if (index >= 0) show(index, 'auto');
+          }
+        });
+      }, { threshold: .65 });
+      slides.forEach(slide => observer.observe(slide));
+
+      function move(direction) { show(current + direction); }
+      document.addEventListener('keydown', event => {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown' || event.key === ' ') { event.preventDefault(); move(1); }
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); move(-1); }
+        if (event.key.toLowerCase() === 'n') document.body.classList.toggle('show-notes');
+        if (event.key === 'Home') show(0); if (event.key === 'End') show(slides.length - 1);
+      });
+      window.addEventListener('wheel', event => {
+        if (wheelLock || Math.abs(event.deltaY) < 12) return;
+        wheelLock = true; move(event.deltaY > 0 ? 1 : -1); window.setTimeout(() => { wheelLock = false; }, 650);
+      }, { passive: true });
+      let touchStart = 0;
+      window.addEventListener('touchstart', event => { touchStart = event.changedTouches[0].clientY; }, { passive: true });
+      window.addEventListener('touchend', event => { const delta = touchStart - event.changedTouches[0].clientY; if (Math.abs(delta) > 45) move(delta > 0 ? 1 : -1); }, { passive: true });
+
+      const requested = Number(location.hash.replace('#', ''));
+      show(Number.isFinite(requested) && requested > 0 ? requested - 1 : 0, 'auto');
+    })();
+  </script>
+</body>
+</html>

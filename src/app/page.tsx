@@ -1,15 +1,92 @@
-import { ArrowUpRight, LockKeyhole, Sparkles } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { EXERCISES } from "@/domain/exercises";
 
 export default function HomePage() {
   return (
-    <main id="main-content" className="app-shell home-shell">
-      <header className="topbar"><Link className="brand" href="/">Re<span>Form</span></Link><div className="topbar-actions"><span className="privacy-chip"><LockKeyhole size={14} aria-hidden="true" /> private by default</span></div></header>
-      <section className="hero-section"><div className="hero-copy"><p className="eyebrow"><Sparkles size={15} aria-hidden="true" /> A different kind of movement coach</p><h1>Notice when your movement <span className="hero-highlight">starts to change.</span></h1><p className="lede">ReForm learns how you move when you feel fresh, then helps you notice meaningful drift as a set unfolds.</p><div className="hero-actions"><a className="button button-primary" href="#choose-exercise">Choose an exercise <ArrowUpRight size={18} aria-hidden="true" /></a><span className="hero-note"><LockKeyhole size={14} aria-hidden="true" /> No perfect-body standard. Your movement stays yours.</span></div></div><div className="signal-board" role="img" aria-label="A movement signal changing across a set, compared with a personal baseline"><div className="signal-board-header"><span>Movement signal</span><span className="signal-board-status"><i className="signal-status-dot" aria-hidden="true" /> personal baseline</span></div><div className="signal-chart" aria-hidden="true"><span className="signal-baseline" /><span className="signal-bar signal-bar-one" /><span className="signal-bar signal-bar-two" /><span className="signal-bar signal-bar-three" /><span className="signal-bar signal-bar-four" /><span className="signal-bar signal-bar-five" /><span className="signal-bar signal-bar-six" /><span className="signal-bar signal-bar-seven" /></div><div className="signal-reading"><div><strong>your movement</strong><span>starts here</span></div><span className="signal-change">shift noticed</span></div><div className="signal-flow"><span>calibrate</span><span>notice</span><span>adjust</span></div></div></section>
-      <section className="principles-strip"><div><span className="principle-number">01</span><strong>Your baseline</strong><p>Early comfortable reps teach the system your starting movement.</p></div><div><span className="principle-number">02</span><strong>Temporal patterns</strong><p>One noisy frame never becomes a warning.</p></div><div><span className="principle-number">03</span><strong>A useful cue</strong><p>Get one short reminder, then see whether it helped.</p></div></section>
-      <section id="choose-exercise" className="exercise-section"><div className="section-intro"><p className="eyebrow">Start with a set</p><h2>Choose your movement</h2><p>We’re keeping the first version focused so the feedback can stay thoughtful.</p></div><div className="exercise-grid">{EXERCISES.map((exercise) => <Link className={`exercise-card ${exercise.id === "squat" ? "exercise-card-featured" : ""} ${exercise.isStretch ? "exercise-card-stretch" : ""}`} href={`/session?exercise=${exercise.id}`} key={exercise.id}><div className="exercise-card-top"><span className="exercise-icon" aria-hidden="true">{exercise.name.slice(0, 1)}</span>{exercise.isStretch && <span className="stretch-label">stretch</span>}</div><h3>{exercise.name}</h3><p>{exercise.description}</p><span className="card-link">Begin setup <ArrowUpRight size={16} aria-hidden="true" /></span></Link>)}</div></section>
-      <footer className="site-footer"><span>ReForm</span><span>Movement awareness, not medical advice.</span></footer>
+    <main id="main-content" className="distill-landing">
+      <header className="distill-nav-wrap">
+        <nav className="distill-nav" aria-label="Primary navigation">
+          <Link className="distill-brand" href="/" aria-label="ReForm home">
+            <span>Re<span>Form</span></span>
+            <small>movement awareness</small>
+          </Link>
+          <Link className="distill-nav-cta" href="#choose-exercise">
+            Start a set
+            <span aria-hidden="true">↗</span>
+          </Link>
+        </nav>
+      </header>
+
+      <section className="distill-hero" aria-labelledby="hero-title">
+        <div className="distill-hero-copy">
+          <p className="distill-kicker">Personal movement awareness</p>
+          <h1 id="hero-title">Notice the moment your movement changes.</h1>
+          <p className="distill-hero-lede">ReForm compares your set with your own fresh baseline, then gives you one clear focus for the next set.</p>
+          <Link className="distill-primary-cta" href="#choose-exercise">
+            Choose an exercise
+            <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+
+        <div className="distill-hero-visual" aria-label="Examples of the ReForm live session and set readout">
+          <figure className="distill-camera-frame">
+            <Image
+              src="/assets/camera-screen.png"
+              alt="Live ReForm session showing a squat and a movement change notice"
+              width={2354}
+              height={1120}
+              priority
+              sizes="(max-width: 760px) 100vw, 62vw"
+            />
+            <figcaption>Live session</figcaption>
+          </figure>
+          <figure className="distill-score-frame">
+            <Image
+              src="/assets/form-score.png"
+              alt="Form score chart showing movement change across six reps"
+              width={1452}
+              height={774}
+              sizes="(max-width: 760px) 72vw, 28vw"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section className="distill-approach" aria-labelledby="approach-title">
+        <div className="distill-approach-intro">
+          <h2 id="approach-title">A set, made easier to read.</h2>
+          <p>No perfect form. No leaderboard. Just a clearer read on what changed and what to try next.</p>
+        </div>
+        <ol className="distill-steps">
+          <li><span>01</span><div><strong>Calibrate</strong><p>Your first comfortable reps become your baseline.</p></div></li>
+          <li><span>02</span><div><strong>Notice</strong><p>ReForm waits for a meaningful pattern in the set.</p></div></li>
+          <li><span>03</span><div><strong>Adjust</strong><p>Take one useful cue into your next set.</p></div></li>
+        </ol>
+      </section>
+
+      <section id="choose-exercise" className="distill-movements" aria-labelledby="movement-title">
+        <div className="distill-section-heading">
+          <h2 id="movement-title">Choose a movement.</h2>
+          <p>Set up your camera with your full body in view. ReForm will learn your starting range as you move.</p>
+        </div>
+        <ul className="distill-movement-list">
+          {EXERCISES.map((exercise) => (
+            <li key={exercise.id}>
+              <Link className="distill-movement-row" href={`/session?exercise=${exercise.id}`}>
+                <strong>{exercise.name}</strong>
+                <span>{exercise.description}</span>
+                <b aria-hidden="true">↗</b>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <footer className="distill-footer">
+        <span>Re<span>Form</span></span>
+        <p>Private by default · wellness awareness, not medical advice.</p>
+      </footer>
     </main>
   );
 }

@@ -43,7 +43,7 @@ export function ReportView({ exercise, units, incompleteRepCount, timeline, cues
         </article>
 
         <article className="report-card coach-card">
-          <p className="report-card-label">{report?.source === "gemini" ? "Gemini coach" : "Set notes"}</p>
+          <p className="report-card-label">Movement reflection</p>
           {loading && <div className="loading-block" role="status" aria-live="polite"><span className="loading-kicker">Preparing your reflection</span><span className="loading-skeleton" aria-hidden="true"><i /><i /><i /></span><p>Turning verified movement data into a short reflection.</p></div>}
           {!loading && report && <>
             <h2>{report.headline}</h2>
