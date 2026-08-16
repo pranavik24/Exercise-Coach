@@ -80,7 +80,7 @@ export function SummaryGenerationClient() {
   if (viewState === "ready" && pending && report) {
     return (
       <main id="main-content" className="app-shell exercise-shell">
-        <ReportView exercise={getExerciseDefinition(pending.exercise)} units={pending.units} incompleteRepCount={pending.incompleteRepCount} timeline={pending.timeline} cues={pending.cues} report={report} loading={false} onRestart={() => router.push(`/session?exercise=${pending.exercise}`)} />
+        <ReportView exercise={getExerciseDefinition(pending.exercise)} units={pending.units} timeline={pending.timeline} cues={pending.cues} report={report} loading={false} onRestart={() => router.push(`/session?exercise=${pending.exercise}`)} />
       </main>
     );
   }

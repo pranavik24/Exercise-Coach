@@ -54,7 +54,7 @@
   <text x="930" y="690" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="13" font-weight="800" fill="#d8ff6e">Hear the summary <tspan font-size="20">→</tspan></text>
 
   <line x1="80" y1="778" x2="1520" y2="778" stroke="#d9e4de"/>
-  <text x="80" y="818" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="13" fill="#57716a"><tspan font-weight="800" fill="#1d302a">2</tspan> live cues delivered. 1 partial rep not counted. Your report is based on movement metrics, not video.</text>
+  <text x="80" y="818" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="13" fill="#57716a"><tspan font-weight="800" fill="#1d302a">2</tspan> live cues delivered. Your report is based on movement metrics, not video.</text>
   <rect x="1280" y="790" width="240" height="48" rx="24" fill="#d8ff6e"/>
   <text x="1326" y="820" font-family="Avenir Next, SF Pro Text, Arial, sans-serif" font-size="14" font-weight="800" fill="#1d302a">Start another set</text>
 </svg>

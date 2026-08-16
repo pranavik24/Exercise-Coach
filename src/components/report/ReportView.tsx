@@ -9,7 +9,6 @@ import { ScoreLineGraph } from "./ScoreLineGraph";
 interface ReportViewProps {
   readonly exercise: ExerciseDefinition;
   readonly units: readonly MovementUnit[];
-  readonly incompleteRepCount: number;
   readonly timeline: readonly BufferSnapshot[];
   readonly cues: readonly CueEvent[];
   readonly report: CoachReport | null;
@@ -17,7 +16,7 @@ interface ReportViewProps {
   readonly onRestart: () => void;
 }
 
-export function ReportView({ exercise, units, incompleteRepCount, timeline, cues, report, loading, onRestart }: ReportViewProps) {
+export function ReportView({ exercise, units, timeline, cues, report, loading, onRestart }: ReportViewProps) {
   const lowestScore = timeline.reduce<number | null>((lowest, snapshot) => snapshot.score === null ? lowest : lowest === null ? snapshot.score : Math.min(lowest, snapshot.score), null);
   return (
     <section className="report-view" aria-labelledby="report-title">
@@ -58,7 +57,7 @@ export function ReportView({ exercise, units, incompleteRepCount, timeline, cues
       </div>
 
       <div className="report-footer">
-        <p><strong>{cues.length}</strong> live {cues.length === 1 ? "cue" : "cues"} delivered. {incompleteRepCount > 0 && `${incompleteRepCount} partial ${incompleteRepCount === 1 ? "rep" : "reps"} not counted. `}Your report is based on movement metrics, not video.</p>
+        <p><strong>{cues.length}</strong> live {cues.length === 1 ? "cue" : "cues"} delivered. Your report is based on movement metrics, not video.</p>
         <button type="button" className="button button-primary" onClick={onRestart}>Start another set</button>
       </div>
     </section>

@@ -29,7 +29,7 @@ Build the browser-first Body Buffering MVP described in `DESIGN.md`: calibrate a
 - Squat, lunge, and lateral arm raise have usable segmentation and baseline-relative metrics.
 - A single noisy frame or missing landmark cannot trigger a cue or lower the score.
 - Sustained drift produces an explainable Buffer state and one rate-limited cue.
-- A first meaningful post-calibration drift can produce an immediate cue, while shallow reps explicitly say they were not counted and explain how to complete the range.
+- A first meaningful post-calibration drift can produce an immediate cue, while the valid rep total stays focused on completed movement cycles.
 - The user can see tracking failure guidance and recover without a false warning.
 - The post-set report renders even when Gemini is not configured or fails.
 - Gemini receives no video and only validated movement summaries.

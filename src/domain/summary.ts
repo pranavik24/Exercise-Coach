@@ -7,7 +7,6 @@ export const PENDING_SUMMARY_STORAGE_KEY = "reform.pending-summary";
 export interface PendingSummary {
   readonly exercise: ExerciseId;
   readonly units: readonly MovementUnit[];
-  readonly incompleteRepCount: number;
   readonly timeline: readonly BufferSnapshot[];
   readonly cues: readonly CueEvent[];
   readonly input: CoachInput;

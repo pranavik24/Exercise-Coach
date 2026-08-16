@@ -111,7 +111,6 @@ export function SessionClient({ exercise, debug = false }: SessionClientProps) {
       const pendingSummary: PendingSummary = {
         exercise: state.exercise,
         units: state.units,
-        incompleteRepCount: state.incompleteRepCount,
         timeline: state.timeline,
         cues: state.cues,
         input,
@@ -131,7 +130,6 @@ export function SessionClient({ exercise, debug = false }: SessionClientProps) {
       ? stepRepSegmenter(exercise, currentState.segmenter, sample)
       : null;
     const completesRep = Boolean(segmenterStep?.completedUnit);
-    const rejectsRep = Boolean(segmenterStep?.rejectedUnit);
     if (debug) {
       const payload = createPoseDebugPayload(frame, currentState);
       const now = performance.now();
@@ -142,7 +140,7 @@ export function SessionClient({ exercise, debug = false }: SessionClientProps) {
         void fetch("/api/debug/pose", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => undefined);
       }
     }
-    if (completesRep || rejectsRep) flushSync(() => dispatch({ type: "pose-frame", frame }));
+    if (completesRep) flushSync(() => dispatch({ type: "pose-frame", frame }));
     else dispatch({ type: "pose-frame", frame });
   }
 
@@ -169,7 +167,6 @@ export function SessionClient({ exercise, debug = false }: SessionClientProps) {
             <p>{snapshotMessage(state.snapshot.state)}</p>
           </div>
           <dl className="session-stats"><div><dt className="stat-label">{state.phase === "calibrating" ? "Calibration reps" : "Valid reps"}</dt><dd>{displayedRepCount}</dd></div><div><dt className="stat-label">Set phase</dt><dd>{state.phase === "calibrating" ? `${Math.min(3, state.calibrationUnits.length)} of 3` : phaseLabel(state.phase)}</dd></div><div><dt className="stat-label">Audio</dt><dd><Mic2 size={16} strokeWidth={1.5} aria-hidden="true" /> on</dd></div></dl>
-          {state.incompleteRepCount > 0 && <p className="status-message status-warning" role="status">{state.incompleteRepCount} {state.incompleteRepCount === 1 ? "rep was" : "reps were"} not counted. {exercise === "squat" ? "Reach full squat depth before standing." : exercise === "lunge" ? "Reach full lunge depth before standing." : "Raise both arms to shoulder height before lowering."}</p>}
           {state.cameraMessage && <p className="status-message status-info" role="status">{state.cameraMessage}</p>}
           {state.error && <p className="status-message status-error" role="alert">{state.error}</p>}
           {debug && <p className="status-message status-info" role="status">Pose debug is active. Watch the terminal running <code>npm run dev</code> for <code>[pose-debug]</code> lines.</p>}

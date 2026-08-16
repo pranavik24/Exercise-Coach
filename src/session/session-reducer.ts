@@ -9,15 +9,11 @@ import { INITIAL_SEGMENTER_STATE, stepRepSegmenter, type SegmenterState } from "
 
 export type SessionPhase = "setup" | "calibrating" | "ready" | "active" | "complete" | "error";
 
-const PARTIAL_REP_CUE_COOLDOWN_MS = 3000;
-
 export interface SessionState {
   readonly exercise: ExerciseId;
   readonly phase: SessionPhase;
   readonly calibrationUnits: readonly MovementUnit[];
   readonly units: readonly MovementUnit[];
-  readonly incompleteRepCount: number;
-  readonly lastPartialRepAtMs: number | null;
   readonly baseline: BaselineProfile | null;
   readonly snapshot: BufferSnapshot;
   readonly timeline: readonly BufferSnapshot[];
@@ -46,8 +42,6 @@ export function createInitialSession(exercise: ExerciseId): SessionState {
     phase: "setup",
     calibrationUnits: [],
     units: [],
-    incompleteRepCount: 0,
-    lastPartialRepAtMs: null,
     baseline: null,
     snapshot: { state: "working", score: null, primarySignals: [], validUnitCount: 0 },
     timeline: [],
@@ -59,12 +53,6 @@ export function createInitialSession(exercise: ExerciseId): SessionState {
     cameraMessage: null,
     error: null,
   };
-}
-
-function partialRepMessage(exercise: ExerciseId): string {
-  if (exercise === "squat") return "Rep not counted. Reach full squat depth before standing.";
-  if (exercise === "lunge") return "Rep not counted. Reach full lunge depth before standing.";
-  return "Rep not counted. Raise both arms to shoulder height before lowering.";
 }
 
 function addMovementUnit(state: SessionState, frame: PoseFrame): SessionState {
@@ -103,28 +91,12 @@ function addMovementUnit(state: SessionState, frame: PoseFrame): SessionState {
     : baseline
       ? { state: "fully-loaded" as const, score: 100, primarySignals: [], validUnitCount: calibrationUnits.length }
       : { state: "working" as const, score: null, primarySignals: [], validUnitCount: state.units.length };
-  const partialRepDetected = step.rejectedUnit !== null;
-  const partialRepCounted = state.phase === "active" && partialRepDetected;
-  const partialCueAllowed = state.lastPartialRepAtMs === null || frame.timestampMs - state.lastPartialRepAtMs >= PARTIAL_REP_CUE_COOLDOWN_MS;
-  const partialCue = partialRepDetected && shouldScore && partialCueAllowed
-    ? {
-        id: `partial-rep-${frame.timestampMs}`,
-        type: "correction" as const,
-        featureIds: ["range"],
-        message: partialRepMessage(state.exercise),
-        timestampMs: frame.timestampMs,
-      }
-    : null;
-  const cueDecision = partialCue
-    ? { state: state.cueState, cue: partialCue }
-    : shouldScore ? chooseCue(snapshot, state.cueState, frame.timestampMs) : { state: state.cueState, cue: null };
+  const cueDecision = shouldScore ? chooseCue(snapshot, state.cueState, frame.timestampMs) : { state: state.cueState, cue: null };
   return {
     ...state,
     phase,
     calibrationUnits,
     units,
-    incompleteRepCount: state.incompleteRepCount + (partialRepCounted ? 1 : 0),
-    lastPartialRepAtMs: partialRepCounted && partialCue ? frame.timestampMs : state.lastPartialRepAtMs,
     baseline,
     segmenter: step.state,
     latestFrame: frame,
@@ -148,8 +120,6 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
         ...state,
         phase: "active",
         units: [],
-        incompleteRepCount: 0,
-        lastPartialRepAtMs: null,
         snapshot: { state: "fully-loaded", score: 100, primarySignals: [], validUnitCount: 0 },
         timeline: [],
         cues: [],

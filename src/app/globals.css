@@ -1161,8 +1161,12 @@ a:focus-visible {
 }
 
 .status-message.status-warning {
+  margin-top: 8px;
+  padding: 8px 10px;
   border-color: var(--amber);
   background: var(--amber-tint);
+  font-size: 11px;
+  line-height: 1.3;
 }
 
 .status-message.status-error {
@@ -2033,6 +2037,9 @@ a:focus-visible {
 }
 
 .status-message {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   border-color: var(--line);
   color: var(--ink);
   background: var(--paper);
@@ -2062,6 +2069,22 @@ a:focus-visible {
 .session-footnote {
   border-top-color: var(--line);
   color: var(--ink-soft);
+}
+
+@media (min-width: 981px) {
+  .session-control-column {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .session-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-top: 14px;
+    padding: 10px 0 4px;
+    background: linear-gradient(to bottom, rgba(252, 253, 249, 0), var(--paper) 28%);
+  }
 }
 
 .report-view {

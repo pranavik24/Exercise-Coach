@@ -60,7 +60,7 @@ describe("session orchestration", () => {
     expect(state.segmenter.frames).toEqual([]);
   });
 
-  it("notes a partial squat without adding it to the valid rep count", () => {
+  it("ignores an incomplete squat cycle without adding it to the valid rep count", () => {
     let state = createInitialSession("squat");
     state = sessionReducer(state, { type: "camera-ready" });
     state = sessionReducer(state, { type: "begin-calibration" });
@@ -81,8 +81,6 @@ describe("session orchestration", () => {
     }
 
     expect(state.units).toHaveLength(0);
-    expect(state.incompleteRepCount).toBe(1);
-    expect(state.cues.at(-1)?.message).toContain("full squat depth");
   });
 
   it("starts the set rep count and buffer window after calibration", () => {
